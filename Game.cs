@@ -25,8 +25,8 @@ public class Game
     }
 
     // Выполняет одну команду игрока и возвращает сообщение для него.
-    // Команды w, a, s, d, use и buy тратят ход: после них ходят монстры.
-    // Команды i, shop, help и неизвестные команды ход не тратят.
+    // Команды w, a, s, d, use, buy, sell и rest тратят ход: после них ходят монстры.
+    // Команды i, shop, monsters, help и неизвестные команды ход не тратят.
     public string Execute(string line)
     {
         if (IsOver)
@@ -38,15 +38,18 @@ public class Game
 
         switch (word)
         {
-            case "w": message = Actions.Move(this, 0, -1); break;   // вверх: y уменьшается
-            case "s": message = Actions.Move(this, 0, 1); break;    // вниз: y растёт
-            case "a": message = Actions.Move(this, -1, 0); break;   // влево: x уменьшается
-            case "d": message = Actions.Move(this, 1, 0); break;    // вправо: x растёт
+            case "w": message = Actions.Move(this, 0, -1); break;
+            case "s": message = Actions.Move(this, 0, 1); break;
+            case "a": message = Actions.Move(this, -1, 0); break;
+            case "d": message = Actions.Move(this, 1, 0); break;
             case "use": message = Actions.UseItem(this, number); break;
             case "buy": message = Actions.Buy(this, number); break;
+            case "sell": message = Actions.Sell(this, number); break;   // НОВОЕ
+            case "rest": message = Actions.Rest(this); break;           // НОВОЕ
 
             case "i": return Renderer.BagText(Player);
             case "shop": return Renderer.ShopText(Shop);
+            case "monsters": return Renderer.MonstersText(this);        // НОВОЕ
             case "help": return Commands.Help;
             default: return "Неизвестная команда. Введите help.";
         }
