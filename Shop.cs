@@ -38,4 +38,22 @@ public class Shop
         player.Bag.Add(item);
         return "Вы купили: " + item.Name + " за " + item.Price + " зол.";
     }
+
+    // НОВОЕ
+    // Игрок продаёт предмет с номером number (номера с 1, как в сумке) за половину цены, с округлением вниз.
+    // Ключ продать нельзя. Если предмета с таким номером нет, ничего не меняется.
+    public string Sell(Player player, int number)
+    {
+        Item item = player.Bag.Get(number - 1);
+        if (item == null)
+            return "В сумке нет предмета с номером " + number + ".";
+
+        if (item.Kind == Item.Key)
+            return "Ключ продать нельзя. Ключ остаётся в сумке.";
+
+        int price = item.Price / 2;
+        player.Bag.RemoveAt(number - 1);
+        player.AddGold(price);
+        return "Вы продали: " + item.Name + " за " + price + " зол.";
+    }
 }
