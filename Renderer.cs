@@ -1,4 +1,4 @@
-// Всё, что игра показывает на экране: карта, строка состояния, сумка, товары торговца.
+// Всё, что игра показывает на экране: карта, строка состояния, сумка, товары торговца, монстры.
 // Методы ничего не печатают сами — они возвращают текст.
 
 public static class Renderer
@@ -84,6 +84,30 @@ public static class Renderer
             Item item = shop.Get(i);
             text += "\n  " + (i + 1) + ". " + item.Name + " — " + item.Price + " зол.";
         }
+
+        return text;
+    }
+
+    // НОВОЕ
+    // Список живых монстров в порядке создания: имя, клетка и здоровье (команда monsters).
+    // Убитые монстры в списке не показываются. Если живых нет — "Монстров не осталось."
+    public static string MonstersText(Game game)
+    {
+        string text = "";
+
+        for (int i = 0; i < game.Monsters.Length; i++)
+        {
+            Monster monster = game.Monsters[i];
+            if (!monster.IsAlive)
+                continue;
+
+            if (text != "")
+                text += " ";
+            text += monster.Name + " (" + monster.X + ", " + monster.Y + ") " + monster.Health + " HP";
+        }
+
+        if (text == "")
+            return "Монстров не осталось.";
 
         return text;
     }
