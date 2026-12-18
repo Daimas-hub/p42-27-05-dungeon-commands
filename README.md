@@ -161,10 +161,9 @@ y = 9   ##########
 
 | Задача | Какие файлы изменили | Что добавили: класс, метод, свойство, строка |
 |---|---|---|
-| 1. Команда rest | | |
-| 2. Команда monsters | | |
-| 3. Команда sell N | | |
-
+| 1. Команда rest | Game.cs, Actions.cs, Commands.cs | в `Game.Execute` ветка `case "rest"`, которая вызывает новый метод `Actions.Rest`; в `Commands.Help` описание команды |
+| 2. Команда monsters | Game.cs, Renderer.cs, Commands.cs | в `Game.Execute` ветка `case "monsters": return Renderer.MonstersText(...)`; новый метод `Renderer.MonstersText`; в `Commands.Help` описание команды |
+| 3. Команда sell N | Game.cs, Actions.cs, Shop.cs, Commands.cs | в `Game.Execute` ветка `case "sell"`, которая вызывает `Actions.Sell`; в `Shop` метод `Sell`; в `Commands.Help` описание команды |
 ## Как выполнить
 
 1. Один человек из команды нажимает **Fork** (вверху справа) и добавляет напарника: Settings → Collaborators → Add people.
